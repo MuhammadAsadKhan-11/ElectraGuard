@@ -4,15 +4,18 @@
 
 ![ElectraGuard Banner](https://img.shields.io/badge/ElectraGuard-AI%20Powered-blue?style=for-the-badge&logo=lightning)
 
-[![Status](https://img.shields.io/badge/Status-Deployed%20%26%20Live-brightgreen?style=flat-square)]()
-[![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20iOS-blue?style=flat-square&logo=react)]()
-[![Python](https://img.shields.io/badge/Python-3.8%2B-blue?style=flat-square&logo=python)]()
-[![TensorFlow](https://img.shields.io/badge/TensorFlow-2.x-orange?style=flat-square&logo=tensorflow)]()
+[![Python](https://img.shields.io/badge/Python-3.10%2B-blue?style=flat-square&logo=python)]()
+[![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?style=flat-square&logo=fastapi)]()
+[![TensorFlow](https://img.shields.io/badge/TensorFlow-MLP-orange?style=flat-square&logo=tensorflow)]()
+[![XGBoost](https://img.shields.io/badge/XGBoost-Ensemble-189AB4?style=flat-square)]()
 [![React Native](https://img.shields.io/badge/React%20Native-Expo-61DAFB?style=flat-square&logo=react)]()
+[![Render](https://img.shields.io/badge/Deployed%20on-Render-46E3B7?style=flat-square&logo=render)]()
+[![Hugging Face](https://img.shields.io/badge/Models-Hugging%20Face%20Hub-FFD21E?style=flat-square&logo=huggingface)]()
+[![AWS S3](https://img.shields.io/badge/AWS-S3%20Evidence%20Storage-FF9900?style=flat-square&logo=amazons3)]()
 [![Firebase](https://img.shields.io/badge/Firebase-Firestore-FFCA28?style=flat-square&logo=firebase)]()
 [![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)]()
 
-**A full-stack, AI-powered mobile application that detects electricity theft in real time, alerts homeowners instantly, and provides intelligent assistance through a built-in AI chatbot.**
+**A full-stack, AI-powered mobile application that detects electricity theft, manages evidence securely in the cloud, and answers legal questions through a RAG chatbot built on Pakistani legal sources — in four languages.**
 
 [Features](#-features) • [Screenshots](#-screenshots) • [Architecture](#-system-architecture) • [Tech Stack](#-tech-stack) • [Installation](#-installation) • [API Docs](#-api-documentation) • [Portals](#-portals)
 
@@ -25,10 +28,8 @@
 <p align="center">
   <img src="screenshots/screen02.jpeg" width="25%" alt="ElectraGuard Dashboard" />
   <img src="screenshots/screen03.jpeg" width="25%" alt="Real-time Alerts" />
-  <img src="screenshots/screen04.jpeg" width="25%" alt="AI Chatbot" />
+  <img src="screenshots/screen04.jpeg" width="25%" alt="AI Legal Chatbot" />
 </p>
-
-
 
 ---
 
@@ -42,7 +43,9 @@
 - [Project Structure](#-project-structure)
 - [Portals](#-portals)
 - [AI & Machine Learning](#-ai--machine-learning)
-- [AI Chatbot](#-ai-chatbot)
+- [RAG Chatbot](#-rag-chatbot)
+- [Evidence Management](#-evidence-management)
+- [Multi-Language & Theme Support](#-multi-language--theme-support)
 - [Authentication & Security](#-authentication--security)
 - [Installation](#-installation)
 - [Environment Variables](#-environment-variables)
@@ -57,44 +60,57 @@
 
 Electricity theft is a **billion-dollar global problem** affecting utility companies and honest consumers alike. Traditional detection methods are slow, manual, and reactive. **ElectraGuard** flips the script.
 
-ElectraGuard is a **deployed, production-grade system** that combines an anomaly detection AI model with a cross-platform mobile app to give residential users and administrators the power to detect, monitor, and respond to electricity theft — in real time, from anywhere.
+ElectraGuard combines three things in one system:
 
-> Built as part of the DecodeLabs AI Engineering Industrial Training Kit — Batch 2026.
+1. **Machine learning** that detects suspicious consumption patterns, trained on real **China grid station data** using an ensemble of MLP, XGBoost, and Soft Voting. Trained models are hosted in a **private Hugging Face repository** and loaded securely by the backend for live predictions.
+2. **Evidence management** where consumers and admins can upload and review case evidence, stored securely on **AWS S3** with metadata tracked in **Firebase**.
+3. **A RAG-powered legal chatbot** grounded in a knowledge base scraped from Pakistani legal websites, so users get relevant, source-based answers instead of guesses.
+
+The entire backend is built with **FastAPI**, and the mobile app supports **English, Urdu, Roman Urdu, and Arabic**.
+
+> Built as part of the DecodeLabs AI Engineering Industrial Training Kit — Batch 2026 (Final Year Project).
 
 ---
 
 ## ✨ Features
 
-### 🧠 AI-Powered Detection
-- Anomaly detection model with **94% accuracy**
-- Identifies irregular consumption patterns that indicate theft or unauthorized usage
-- Proactive fault prediction before a confirmed theft event
+### 🧠 AI-Powered Theft Detection
+- Trained on **China grid station consumption data**
+- Three modeling approaches compared: **MLP**, **XGBoost**, and an **Ensemble using Soft Voting**
+- Ensemble model achieves **94% accuracy**
+- Flags irregular consumption patterns that indicate theft or unauthorized usage
 
-### 📱 Cross-Platform Mobile App
-- Available on **Android & iOS** via React Native Expo
-- Real-time electricity consumption monitoring dashboard
-- Instant push notifications & alerts on anomaly detection
-- Clean, intuitive UI designed for non-technical residential users
+### 🤖 RAG Legal Chatbot
+- Knowledge base built by **scraping Pakistani legal websites**
+- Knowledge base loaded into memory from JSON when the server starts
+- Each user query is converted to an **embedding** and matched against the knowledge base to retrieve the most relevant context
+- Answers are generated from retrieved context, giving grounded, relevant responses
+- Helps users understand alerts, legal rights, and next steps
 
-### 🤖 Built-in AI Chatbot
-- Powered by **Google Gemini API**
-- Answers user questions about electricity usage in natural language
-- Helps interpret alerts and guides users on next steps
-- Always-on availability via dedicated Render deployment
+### 📂 Evidence Management
+- Consumers and admins can **upload evidence** (photos, documents) against a case
+- Files stored on **AWS S3**
+- **Evidence metadata stored in Firebase Firestore**, so it stays searchable and accessible later
+- Both consumers and admins can **view evidence for their cases**
+
+### 🌍 Multi-Language & Theme Settings
+- Choose between **English, Urdu, Roman Urdu, and Arabic**
+- Switch themes (light/dark) from system settings
+
+### ☁️ Cloud Deployment
+- **FastAPI backend deployed on Render**
+- **ML models hosted on Hugging Face Hub** (private repository)
+- The backend downloads the model using a **private access token**, then runs predictions on the server
+- **AWS S3** for evidence files and **Firebase** for metadata
 
 ### 👥 Dual Portal System
-- **Admin Portal** — full system oversight, user management, analytics
-- **Consumer Portal** — personal dashboard, alerts, usage history
+- **Admin Portal** — oversight, user management, case review, analytics
+- **Consumer Portal** — personal dashboard, alerts, evidence, chatbot
 
 ### 🔐 Security
-- Secure user authentication
-- Password hashing & encryption
-- Role-based access control (Admin vs Consumer)
-
-### ☁️ Cloud Infrastructure
-- AI model API deployed on **Render**
-- Chatbot API deployed on **Render**
-- Database & file storage on **Firebase**
+- Secure authentication with role-based access control (Admin vs Consumer)
+- Password hashing and token-based sessions
+- Private S3 bucket with controlled access to evidence files
 
 ---
 
@@ -117,43 +133,46 @@ ElectraGuard is a **deployed, production-grade system** that combines an anomaly
   <img src="screenshots/screen07.jpeg" width="22%" alt="System Analytics" />
 </p>
 
-
-
 ---
 
 ## 🏗 System Architecture
 
 ```
-┌─────────────────────────────────────────────────────────────┐
-│                     ELECTRAGUARD SYSTEM                      │
-├─────────────────────────────────────────────────────────────┤
-│                                                              │
-│   📱 React Native Expo App (Android & iOS)                  │
-│        │                                                     │
-│        ├──── Consumer Portal                                 │
-│        └──── Admin Portal                                    │
-│              │                                               │
-│        ┌─────┴──────────────────────────────┐               │
-│        │          Node.js Backend            │               │
-│        │    (App API & Business Logic)       │               │
-│        └─────┬──────────────────────────────┘               │
-│              │                                               │
-│    ┌─────────┼──────────────┐                               │
-│    │         │              │                               │
-│  ┌─▼──────┐ ┌▼───────────┐ ┌▼────────────┐                │
-│  │Firebase │ │Flask API   │ │ Gemini API  │                │
-│  │Firestore│ │(AI Model)  │ │  Chatbot    │                │
-│  │Storage  │ │on Render   │ │  on Render  │                │
-│  └─────────┘ └────────────┘ └─────────────┘                │
-│                    │                                         │
-│             ┌──────▼──────┐                                 │
-│             │  Python ML  │                                  │
-│             │  Model Core │                                  │
-│             │ TensorFlow  │                                  │
-│             │  sklearn    │                                  │
-│             │  Pickle     │                                  │
-│             └─────────────┘                                  │
-└──────────────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────┐
+│                     ELECTRAGUARD SYSTEM                       │
+├──────────────────────────────────────────────────────────────┤
+│                                                               │
+│   📱 React Native (Expo) App — Android & iOS                 │
+│        │                                                      │
+│        ├──── Consumer Portal                                  │
+│        └──── Admin Portal                                     │
+│              │   (English | اردو | Roman Urdu | العربية)      │
+│              │                                                │
+│        ┌─────▼───────────────────────────────┐               │
+│        │            FastAPI Backend           │               │
+│        │  Auth • Alerts • Evidence • Chat •   │               │
+│        │  Model Inference • Settings          │               │
+│        └─────┬──────────┬──────────┬─────────┘               │
+│              │          │          │                          │
+│     ┌────────▼───┐ ┌────▼─────┐ ┌──▼────────────┐            │
+│     │  ML Model  │ │   RAG    │ │ Evidence Flow │            │
+│     │            │ │  Engine  │ │               │            │
+│     │ MLP        │ │          │ │ ┌───────────┐ │            │
+│     │ XGBoost    │ │ JSON KB  │ │ │  AWS S3   │ │            │
+│     │ Ensemble   │ │ Embedding│ │ │  (files)  │ │            │
+│     │ (Soft Vote)│ │ Retrieval│ │ └───────────┘ │            │
+│          ▲         │ + LLM    │ │ ┌───────────┐ │            │
+│                    └──────────┘ │ │ Firebase  │ │            │
+│                                 │ │ (metadata)│ │            │
+│                                 │ └───────────┘ │            │
+│                                 └───────────────┘            │
+│          │                                                    │
+│          │ downloads model (private token)                    │
+│   ┌──────┴──────────────┐                                     │
+│   │ 🤗 Hugging Face Hub │   Backend hosted on Render          │
+│   │ (private model repo)│                                     │
+│   └─────────────────────┘                                     │
+└───────────────────────────────────────────────────────────────┘
 ```
 
 ---
@@ -163,92 +182,70 @@ ElectraGuard is a **deployed, production-grade system** that combines an anomaly
 ### AI & Machine Learning
 | Technology | Purpose |
 |---|---|
-| Python | Core language for ML model development |
-| TensorFlow | Deep learning model training |
-| scikit-learn | Anomaly detection algorithms & preprocessing |
-| Pickle | Model serialization for production deployment |
-| Hugging Face | Model pipeline management |
+| Python | Core language for ML and backend |
+| TensorFlow / Keras | MLP neural network |
+| XGBoost | Gradient boosting classifier |
+| scikit-learn | Preprocessing, soft voting ensemble, evaluation |
+| Sentence embeddings | Semantic matching for the RAG chatbot |
+| Hugging Face Hub | Private model hosting and versioning |
 
 ### Backend
 | Technology | Purpose |
 |---|---|
-| Flask | AI model API & serving pipeline |
-| Node.js | App backend, API layer & business logic |
-| Firebase Firestore | Real-time database |
-| Firebase Storage | File & media storage |
+| FastAPI | Entire backend: auth, alerts, evidence, chatbot, inference |
+| Uvicorn | ASGI server |
+| Pydantic | Request/response validation |
+| AWS S3 (boto3) | Evidence file storage |
+| Firebase Firestore | Evidence metadata and app data |
+| Render | Cloud hosting for the FastAPI backend |
 
 ### Mobile Application
 | Technology | Purpose |
 |---|---|
-| React Native Expo | Cross-platform mobile app (Android & iOS) |
-| Gemini API | AI-powered chatbot integration |
-
-### Deployment & Infrastructure
-| Technology | Purpose |
-|---|---|
-| Render | Flask AI model API deployment |
-| Render | Gemini chatbot API deployment |
-| Firebase | Database, storage & authentication |
+| React Native (Expo) | Cross-platform mobile app (Android & iOS) |
+| TypeScript | Type-safe app code |
+| i18n | Multi-language support (English, Urdu, Roman Urdu, Arabic) |
 
 ---
 
 ## 📁 Project Structure
 
+> Adjust folder names below to match your actual repository.
+
 ```
 ElectraGuard/
 │
-├── 📁 ml-model/                    # AI & Machine Learning
-│   ├── model.py                    # Anomaly detection model training
-│   ├── preprocess.py               # Data preprocessing pipeline
-│   ├── electraguard_model.pkl      # Serialized trained model
-│   └── requirements.txt           # Python dependencies
-│
-├── 📁 flask-api/                   # AI Model API Server
-│   ├── app.py                      # Flask application entry point
-│   ├── routes/
-│   │   ├── predict.py              # Prediction endpoint
-│   │   └── health.py               # Health check endpoint
-│   ├── utils/
-│   │   └── model_loader.py         # Model loading utilities
+├── 📁 backend/                     # FastAPI backend
+│   ├── main.py                     # App entry point
+│   ├── routers/
+│   │   ├── auth.py                 # Authentication
+│   │   ├── alerts.py               # Alerts & cases
+│   │   ├── evidence.py             # Evidence upload/view (S3 + Firebase)
+│   │   ├── chat.py                 # RAG chatbot endpoint
+│   │   └── predict.py              # Theft prediction endpoint
+│   ├── services/
+│   │   ├── model_loader.py         # Downloads model from Hugging Face (private token)
+│   │   ├── s3_service.py           # AWS S3 integration
+│   │   ├── firebase_service.py     # Firebase metadata handling
+│   │   └── rag_service.py          # Embedding + retrieval logic
+│   ├── data/
+│   │   └── knowledge_base.json     # Scraped Pakistani legal knowledge base
 │   └── requirements.txt
 │
-├── 📁 chatbot-api/                 # Gemini Chatbot API Server
-│   ├── app.py                      # Chatbot Flask server
-│   ├── gemini_handler.py           # Gemini API integration
-│   └── requirements.txt
+├── 📁 ml/                          # Model training
+│   ├── train_mlp.py
+│   ├── train_xgboost.py
+│   ├── train_ensemble.py           # Soft voting ensemble
+│   └── (trained models are uploaded to Hugging Face Hub, not stored in this repo)
 │
-├── 📁 node-backend/                # App Backend Server
-│   ├── server.js                   # Node.js entry point
-│   ├── routes/
-│   │   ├── auth.js                 # Authentication routes
-│   │   ├── users.js                # User management routes
-│   │   └── alerts.js              # Alert management routes
-│   ├── middleware/
-│   │   ├── auth.js                 # JWT middleware
-│   │   └── encryption.js          # Password hashing
-│   ├── firebase/
-│   │   └── config.js              # Firebase configuration
-│   └── package.json
+├── 📁 scraper/                     # Legal website scraping scripts
 │
-├── 📁 mobile-app/                  # React Native Expo App
-│   ├── App.js                      # App entry point
-│   ├── 📁 screens/
-│   │   ├── 📁 consumer/
-│   │   │   ├── Dashboard.js        # Consumer dashboard
-│   │   │   ├── Alerts.js           # Real-time alerts screen
-│   │   │   ├── Analytics.js        # Usage analytics
-│   │   │   └── Chatbot.js          # AI chatbot screen
-│   │   ├── 📁 admin/
-│   │   │   ├── AdminDashboard.js   # Admin overview
-│   │   │   ├── UserManagement.js   # Manage all users
-│   │   │   └── SystemAnalytics.js  # System-wide analytics
-│   │   └── 📁 auth/
-│   │       ├── Login.js            # Login screen
-│   │       └── Register.js         # Registration screen
-│   ├── 📁 components/              # Reusable UI components
-│   ├── 📁 navigation/              # App navigation setup
-│   ├── 📁 services/                # API service calls
-│   ├── 📁 context/                 # Global state management
+├── 📁 mobile-app/                  # React Native (Expo) app
+│   ├── app.json
+│   ├── 📁 screens/                 # Consumer, Admin, Auth screens
+│   ├── 📁 components/
+│   ├── 📁 locales/                 # en, ur, roman-ur, ar translations
+│   ├── 📁 theme/                   # Light / dark themes
 │   └── package.json
 │
 ├── 📁 screenshots/                 # App screenshots used in README
@@ -261,111 +258,168 @@ ElectraGuard/
 ## 👥 Portals
 
 ### 🔴 Admin Portal
-The Admin Portal provides complete system oversight and control.
-
-**Features:**
 - View and manage all registered consumer accounts
-- Monitor electricity consumption across all users
-- View system-wide anomaly detection alerts and history
-- Access full analytics dashboard with usage trends
-- Manage user roles and permissions
-- System health and API status monitoring
+- Review cases and **view evidence** uploaded by consumers
+- Upload admin-side evidence against cases
+- Monitor system-wide anomaly alerts and history
+- Analytics dashboard with usage trends
+- Manage roles and permissions
 
 ### 🔵 Consumer Portal
-The Consumer Portal gives homeowners direct access to their electricity data.
-
-**Features:**
-- Personal real-time electricity consumption dashboard
-- Instant push notifications when anomalies are detected
-- Historical usage data and trend analysis
-- AI chatbot for natural language queries about usage and alerts
-- View and manage personal alert history
-- Profile management and account settings
+- Personal electricity consumption dashboard
+- Real-time alerts when suspicious activity is detected
+- **Upload and view evidence** for their own cases
+- Legal chatbot for questions in natural language
+- Alert and case history
+- Profile, language, and theme settings
 
 ---
 
 ## 🧠 AI & Machine Learning
 
-### Model Overview
+### Dataset
+Models are trained on **real-world China grid station electricity consumption data**, where each customer's consumption history is labeled as normal or theft.
 
-ElectraGuard's core intelligence is an **anomaly detection model** that learns normal electricity consumption patterns for a household and flags deviations that suggest theft or unauthorized usage.
+### Models
 
-**Model Performance:**
-- ✅ Accuracy: **94%**
-- Built with TensorFlow & scikit-learn
-- Serialized using Pickle for production deployment
-- Served via Flask REST API on Render
+| Model | Type | Role |
+|---|---|---|
+| **MLP** | Neural network (TensorFlow/Keras) | Learns non-linear consumption patterns |
+| **XGBoost** | Gradient boosted trees | Strong on tabular and engineered features |
+| **Ensemble (Soft Voting)** | Combines MLP + XGBoost probabilities | Best overall, balances weaknesses of each model |
 
-### How It Works
+**Final result:** the **soft voting ensemble** gave the best performance with **94% accuracy**.
+
+### Model Hosting & Inference
+
+Trained models are not bundled with the backend. They are stored in a **private Hugging Face repository**:
+
+```
+FastAPI server starts on Render
+        │
+        ▼
+Authenticates with Hugging Face using a private token (HF_TOKEN)
+        │
+        ▼
+Downloads the trained model files from the private repo
+        │
+        ▼
+Loads the model into memory
+        │
+        ▼
+Incoming requests → preprocessing → prediction → alert
+```
+
+This keeps the repository lightweight, protects the trained model from public access, and lets the model be updated without redeploying the backend code.
+
+### Pipeline
 
 ```
 Raw Consumption Data
         │
         ▼
 ┌───────────────────┐
-│   Preprocessing   │  ← Normalization, feature engineering
+│   Preprocessing   │  ← Cleaning, normalization, feature engineering
 └───────────────────┘
         │
-        ▼
+   ┌────┴─────┐
+   ▼          ▼
+┌──────┐  ┌─────────┐
+│ MLP  │  │ XGBoost │
+└──┬───┘  └────┬────┘
+   └─────┬─────┘
+         ▼
 ┌───────────────────┐
-│  Anomaly Detection │  ← TensorFlow + scikit-learn model
-│      Model        │
+│   Soft Voting     │  ← Averages predicted probabilities
+│     Ensemble      │
 └───────────────────┘
-        │
-        ▼
-┌───────────────────┐
-│  Anomaly Score    │  ← Threshold-based classification
-└───────────────────┘
-        │
-     ┌──┴──┐
-   Normal  Anomaly
+         │
+      ┌──┴──┐
+   Normal  Theft
              │
              ▼
       🚨 Alert Triggered
-      Push Notification
-      Sent to User
 ```
-
-### Hugging Face Integration
-Hugging Face pipelines are integrated for additional model management and potential NLP feature extensions.
 
 ---
 
-## 🤖 AI Chatbot
+## 🤖 RAG Chatbot
 
-The built-in chatbot is powered by **Google Gemini API** and is context-aware about electricity usage and ElectraGuard alerts.
+The chatbot uses **Retrieval-Augmented Generation (RAG)** so answers are based on real legal content instead of the model's guesses.
+
+### How it works
+
+```
+1. Scraping        →  Pakistani legal websites are scraped to build the knowledge base
+2. Storage         →  Content is cleaned and saved as JSON
+3. Server startup  →  Knowledge base JSON is loaded into memory
+4. User query      →  The question is converted into an embedding
+5. Retrieval       →  The query embedding is matched against knowledge base embeddings
+6. Generation      →  Top matching passages are passed to the LLM as context
+7. Response        →  The user gets a grounded, relevant answer
+```
 
 **Capabilities:**
-- Answer questions about current and historical electricity usage
-- Explain what a detected anomaly means in plain language
-- Guide users on what to do when an alert is triggered
-- General electricity saving tips and advice
-- Always available — deployed independently on Render
+- Explains electricity theft laws and legal procedures in Pakistan
+- Helps users understand what an alert means and what to do next
+- Answers in the user's selected language
+- Reduces hallucination by grounding answers in retrieved sources
 
-**Example Interactions:**
-```
-User: "Why did I get an alert at 3am?"
-Bot:  "An unusual spike in consumption was detected between
-       2:45am - 3:10am, which is outside your normal usage
-       pattern. This could indicate unauthorized usage.
-       Would you like me to generate a report?"
+---
 
-User: "How much electricity did I use this week?"
-Bot:  "This week you consumed 47.3 kWh, which is 12% higher
-       than your weekly average of 42.1 kWh."
+## 📂 Evidence Management
+
+Evidence handling is designed so that both sides of a case can access proof transparently.
+
 ```
+Consumer / Admin
+      │  uploads photo or document
+      ▼
+┌──────────────┐
+│   FastAPI    │
+└───┬──────┬───┘
+    │      │
+    ▼      ▼
+┌────────┐ ┌──────────────────┐
+│ AWS S3 │ │ Firebase         │
+│ (file) │ │ (metadata: case, │
+│        │ │ uploader, time,  │
+│        │ │ file URL/key)    │
+└────────┘ └──────────────────┘
+```
+
+- **Files** are stored in an AWS S3 bucket
+- **Metadata** (case ID, uploader, role, timestamp, file key, type) is stored in Firebase Firestore, so evidence can be listed and retrieved at any time
+- **Consumers** can view and upload evidence for their own cases
+- **Admins** can view evidence across cases and add their own
+- Camera capture is supported for photographing meter evidence
+
+---
+
+## 🌍 Multi-Language & Theme Support
+
+From **System Settings** inside the app, users can choose:
+
+| Language | Notes |
+|---|---|
+| English | Default |
+| اردو (Urdu) | Right-to-left layout |
+| Roman Urdu | Urdu written in Latin script |
+| العربية (Arabic) | Right-to-left layout |
+
+Users can also switch between **light and dark themes**. Preferences are saved and applied on the next launch.
 
 ---
 
 ## 🔐 Authentication & Security
 
-ElectraGuard implements multiple layers of security to protect user data and system integrity.
-
-- **Password Hashing** — All passwords are hashed before storage using industry-standard algorithms. Plain text passwords are never stored.
-- **Encryption** — Sensitive data is encrypted in transit and at rest.
-- **JWT Authentication** — JSON Web Tokens for secure, stateless session management.
-- **Role-Based Access Control** — Admin and Consumer roles with strictly separated permissions. Consumers cannot access admin routes and vice versa.
-- **Firebase Security Rules** — Firestore and Storage access is protected by Firebase security rules.
+- **Password Hashing** — passwords are hashed before storage, never saved in plain text
+- **Token-Based Authentication** — secure, stateless sessions
+- **Role-Based Access Control** — Admin and Consumer roles with separated permissions
+- **Private Hugging Face Repo** — the model is only downloadable using a secret access token stored in environment variables
+- **Private S3 Bucket** — evidence files are not public; access is controlled through the backend
+- **Firebase Security Rules** — protect stored metadata
+- **Secrets in environment variables** — API keys and credentials are never committed
 
 ---
 
@@ -373,14 +427,14 @@ ElectraGuard implements multiple layers of security to protect user data and sys
 
 ### Prerequisites
 
+- Python 3.10+
 - Node.js v18+
-- Python 3.8+
 - Expo CLI
-- Firebase account
-- Render account
-- Google Gemini API key
-
----
+- AWS account with an S3 bucket
+- Firebase project
+- Hugging Face account with an access token (for the private model repo)
+- Render account (for deployment)
+- LLM API key (for the chatbot)
 
 ### 1. Clone the Repository
 
@@ -389,241 +443,126 @@ git clone https://github.com/MuhammadAsadKhan-11/ElectraGuard.git
 cd ElectraGuard
 ```
 
----
-
-### 2. Set Up the ML Model & Flask API
+### 2. Set Up the FastAPI Backend
 
 ```bash
-cd flask-api
+cd backend
+python -m venv env
+# Windows
+env\Scripts\activate
+# macOS / Linux
+source env/bin/activate
+
 pip install -r requirements.txt
 ```
 
-Create a `.env` file in `flask-api/`:
-```env
-MODEL_PATH=../ml-model/electraguard_model.pkl
-PORT=5000
-```
-
-Run locally:
-```bash
-python app.py
-```
-
----
-
-### 3. Set Up the Chatbot API
+Create a `.env` file in `backend/` (see [Environment Variables](#-environment-variables)), then run:
 
 ```bash
-cd chatbot-api
-pip install -r requirements.txt
+uvicorn main:app --reload --port 8000
 ```
 
-Create a `.env` file in `chatbot-api/`:
-```env
-GEMINI_API_KEY=your_gemini_api_key_here
-PORT=5001
-```
+Interactive API docs will be available at `http://localhost:8000/docs`.
 
-Run locally:
-```bash
-python app.py
-```
-
----
-
-### 4. Set Up the Node.js Backend
-
-```bash
-cd node-backend
-npm install
-```
-
-Create a `.env` file in `node-backend/`:
-```env
-PORT=3000
-JWT_SECRET=your_jwt_secret_here
-FLASK_API_URL=http://localhost:5000
-CHATBOT_API_URL=http://localhost:5001
-FIREBASE_PROJECT_ID=your_firebase_project_id
-FIREBASE_PRIVATE_KEY=your_firebase_private_key
-FIREBASE_CLIENT_EMAIL=your_firebase_client_email
-```
-
-Run locally:
-```bash
-node server.js
-```
-
----
-
-### 5. Set Up the Mobile App
+### 3. Set Up the Mobile App
 
 ```bash
 cd mobile-app
 npm install
-```
-
-Create a `.env` file in `mobile-app/`:
-```env
-API_BASE_URL=http://localhost:3000
-CHATBOT_URL=http://localhost:5001
-```
-
-Run on Expo:
-```bash
 npx expo start
 ```
 
-Scan the QR code with the **Expo Go** app on your phone, or press `a` for Android emulator / `i` for iOS simulator.
+Scan the QR code with **Expo Go**, or press `a` for Android emulator / `i` for iOS simulator.
+
+Set the backend URL in the app config (for example `API_BASE_URL=http://<your-ip>:8000`).
 
 ---
 
 ## 🔑 Environment Variables
 
-> ⚠️ Never commit your `.env` files or Firebase private key to GitHub. Make sure they are listed in `.gitignore`.
+> ⚠️ Never commit `.env` files or Firebase/AWS credentials to GitHub. Make sure they are listed in `.gitignore`.
 
-| Variable | Service | Description |
-|---|---|---|
-| `MODEL_PATH` | Flask API | Path to the serialized .pkl model |
-| `GEMINI_API_KEY` | Chatbot API | Google Gemini API key |
-| `JWT_SECRET` | Node.js | Secret key for JWT token signing |
-| `FLASK_API_URL` | Node.js | URL of the deployed Flask model API |
-| `CHATBOT_API_URL` | Node.js | URL of the deployed chatbot API |
-| `FIREBASE_PROJECT_ID` | Node.js | Firebase project ID |
-| `FIREBASE_PRIVATE_KEY` | Node.js | Firebase service account private key |
-| `FIREBASE_CLIENT_EMAIL` | Node.js | Firebase service account email |
-| `API_BASE_URL` | Mobile App | Node.js backend base URL |
+| Variable | Description |
+|---|---|
+| `JWT_SECRET` | Secret key for signing tokens |
+| `AWS_ACCESS_KEY_ID` | AWS access key |
+| `AWS_SECRET_ACCESS_KEY` | AWS secret key |
+| `AWS_REGION` | AWS region of the S3 bucket |
+| `S3_BUCKET_NAME` | Bucket used for evidence storage |
+| `FIREBASE_PROJECT_ID` | Firebase project ID |
+| `FIREBASE_PRIVATE_KEY` | Firebase service account private key |
+| `FIREBASE_CLIENT_EMAIL` | Firebase service account email |
+| `LLM_API_KEY` | API key for the chatbot's language model |
+| `HF_TOKEN` | Hugging Face access token to download the private model |
+| `HF_MODEL_REPO` | Hugging Face repo ID that contains the model (e.g. `username/electraguard-model`) |
 
 ---
 
 ## 📡 API Documentation
 
-### Flask Model API
+FastAPI generates interactive documentation automatically:
 
-**Base URL:** `https://your-flask-api.onrender.com`
+- **Swagger UI:** `/docs`
+- **ReDoc:** `/redoc`
 
-| Method | Endpoint | Description |
-|---|---|---|
-| `POST` | `/predict` | Submit consumption data, get anomaly prediction |
-| `GET` | `/health` | API health check |
-
-**POST /predict — Request Body:**
-```json
-{
-  "consumption_data": [45.2, 43.1, 47.8, 120.5, 44.2],
-  "user_id": "user_123",
-  "timestamp": "2026-05-10T03:00:00Z"
-}
-```
-
-**POST /predict — Response:**
-```json
-{
-  "status": "anomaly_detected",
-  "confidence": 0.94,
-  "anomaly_score": 0.87,
-  "message": "Unusual consumption pattern detected",
-  "timestamp": "2026-05-10T03:00:01Z"
-}
-```
-
----
-
-### Chatbot API
-
-**Base URL:** `https://your-chatbot-api.onrender.com`
+> The endpoints below are examples. Update them to match your actual routes.
 
 | Method | Endpoint | Description |
 |---|---|---|
-| `POST` | `/chat` | Send a message, receive AI response |
-| `GET` | `/health` | API health check |
+| `POST` | `/auth/register` | Register a new user |
+| `POST` | `/auth/login` | Login and receive a token |
+| `POST` | `/predict` | Submit consumption data, get theft prediction |
+| `GET` | `/alerts` | Get alerts for the authenticated user |
+| `POST` | `/evidence/upload` | Upload evidence (file to S3, metadata to Firebase) |
+| `GET` | `/evidence/{case_id}` | List evidence for a case |
+| `POST` | `/chat` | Ask the RAG chatbot a question |
+| `GET` | `/users` | List all users (Admin only) |
 
-**POST /chat — Request Body:**
+**Example: POST /chat**
+
 ```json
 {
-  "message": "Why did I get an alert last night?",
-  "user_id": "user_123",
-  "context": "anomaly_detected"
+  "message": "What is the legal penalty for electricity theft in Pakistan?",
+  "language": "en"
 }
 ```
-
-**POST /chat — Response:**
-```json
-{
-  "reply": "An unusual spike in consumption was detected...",
-  "timestamp": "2026-05-10T10:00:00Z"
-}
-```
-
----
-
-### Node.js Backend API
-
-**Base URL:** `https://your-node-backend.onrender.com`
-
-| Method | Endpoint | Description |
-|---|---|---|
-| `POST` | `/auth/register` | Register new user |
-| `POST` | `/auth/login` | Login and receive JWT token |
-| `GET` | `/alerts` | Get all alerts for authenticated user |
-| `GET` | `/alerts/:id` | Get specific alert details |
-| `GET` | `/users` | Get all users (Admin only) |
-| `DELETE` | `/users/:id` | Delete a user (Admin only) |
-| `GET` | `/analytics` | Get usage analytics |
 
 ---
 
 ## ☁️ Deployment
 
-### Deploy Flask API to Render
+### Backend on Render
 
-1. Push your `flask-api/` folder to GitHub
-2. Go to [render.com](https://render.com) → New → Web Service
-3. Connect your GitHub repo
-4. Set **Build Command:** `pip install -r requirements.txt`
-5. Set **Start Command:** `python app.py`
-6. Add environment variables from `.env`
-7. Deploy
-
-### Deploy Chatbot API to Render
-
-Repeat the same steps above for the `chatbot-api/` folder.
-
-### Deploy Node.js Backend
-
-1. Push `node-backend/` to GitHub
-2. Go to Render → New → Web Service
-3. Set **Build Command:** `npm install`
-4. Set **Start Command:** `node server.js`
-5. Add all environment variables
+1. Push the `backend/` folder to GitHub
+2. Go to [render.com](https://render.com) → **New → Web Service** and connect the repository
+3. **Build command:** `pip install -r requirements.txt`
+4. **Start command:** `uvicorn main:app --host 0.0.0.0 --port $PORT`
+5. Add all environment variables (AWS, Firebase, `JWT_SECRET`, `LLM_API_KEY`, `HF_TOKEN`, `HF_MODEL_REPO`) in Render's **Environment** settings
 6. Deploy
 
-### Firebase Setup
+### Model on Hugging Face
 
-1. Go to [Firebase Console](https://console.firebase.google.com)
-2. Create a new project → Enable **Firestore** and **Storage**
-3. Go to Project Settings → Service Accounts → Generate new private key
-4. Use the credentials in your Node.js `.env` file
+1. Create a **private** model repository on [huggingface.co](https://huggingface.co)
+2. Upload the trained model files
+3. Generate a **read-only access token** and add it to Render as `HF_TOKEN`
+4. On startup, the backend downloads the model and serves predictions
+
+### Mobile App
+
+Update the app's `API_BASE_URL` to the deployed Render URL.
+
+> 💡 On startup, the server loads the legal knowledge base JSON and downloads the model, so the first boot (or wake-up after inactivity on Render's free tier) may take some time.
 
 ---
 
 ## 🤝 Contributing
 
-Contributions are welcome! To contribute:
+Contributions are welcome!
 
 1. Fork the repository
-2. Create a feature branch
-```bash
-git checkout -b feature/your-feature-name
-```
-3. Commit your changes
-```bash
-git commit -m "Add: your feature description"
-```
-4. Push to the branch
-```bash
-git push origin feature/your-feature-name
-```
+2. Create a feature branch: `git checkout -b feature/your-feature-name`
+3. Commit your changes: `git commit -m "Add: your feature description"`
+4. Push the branch: `git push origin feature/your-feature-name`
 5. Open a Pull Request
 
 ---
@@ -641,5 +580,3 @@ AI Engineer & Full-Stack Developer
 
 [![GitHub](https://img.shields.io/badge/GitHub-MuhammadAsadKhan--11-181717?style=flat-square&logo=github)](https://github.com/MuhammadAsadKhan-11)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0077B5?style=flat-square&logo=linkedin)](https://www.linkedin.com/in/your-profile)
-
-
