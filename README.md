@@ -14,9 +14,21 @@
 
 **A full-stack, AI-powered mobile application that detects electricity theft in real time, alerts homeowners instantly, and provides intelligent assistance through a built-in AI chatbot.**
 
-[Features](#-features) • [Architecture](#-system-architecture) • [Tech Stack](#-tech-stack) • [Installation](#-installation) • [API Docs](#-api-documentation) • [Portals](#-portals) • [Screenshots](#-screenshots)
+[Features](#-features) • [Screenshots](#-screenshots) • [Architecture](#-system-architecture) • [Tech Stack](#-tech-stack) • [Installation](#-installation) • [API Docs](#-api-documentation) • [Portals](#-portals)
 
 </div>
+
+---
+
+## 📸 Preview
+
+<p align="center">
+  <img src="screenshots/screen02.jpeg" width="25%" alt="ElectraGuard Dashboard" />
+  <img src="screenshots/screen03.jpeg" width="25%" alt="Real-time Alerts" />
+  <img src="screenshots/screen04.jpeg" width="25%" alt="AI Chatbot" />
+</p>
+
+
 
 ---
 
@@ -24,6 +36,7 @@
 
 - [Overview](#-overview)
 - [Features](#-features)
+- [Screenshots](#-screenshots)
 - [System Architecture](#-system-architecture)
 - [Tech Stack](#-tech-stack)
 - [Project Structure](#-project-structure)
@@ -35,7 +48,6 @@
 - [Environment Variables](#-environment-variables)
 - [API Documentation](#-api-documentation)
 - [Deployment](#-deployment)
-- [Screenshots](#-screenshots)
 - [Contributing](#-contributing)
 - [Author](#-author)
 
@@ -83,6 +95,29 @@ ElectraGuard is a **deployed, production-grade system** that combines an anomaly
 - AI model API deployed on **Render**
 - Chatbot API deployed on **Render**
 - Database & file storage on **Firebase**
+
+---
+
+## 📸 Screenshots
+
+### 👤 Consumer Portal
+
+<p align="center">
+  <img src="screenshots/screen01.jpeg" width="22%" alt="Login" />
+  <img src="screenshots/screen02.jpeg" width="22%" alt="Dashboard" />
+  <img src="screenshots/screen03.jpeg" width="22%" alt="Alerts" />
+  <img src="screenshots/screen04.jpeg" width="22%" alt="AI Chatbot" />
+</p>
+
+### 🔴 Admin Portal
+
+<p align="center">
+  <img src="screenshots/screen05.jpeg" width="22%" alt="Admin Dashboard" />
+  <img src="screenshots/screen06.jpeg" width="22%" alt="User Management" />
+  <img src="screenshots/screen07.jpeg" width="22%" alt="System Analytics" />
+</p>
+
+
 
 ---
 
@@ -215,6 +250,8 @@ ElectraGuard/
 │   ├── 📁 services/                # API service calls
 │   ├── 📁 context/                 # Global state management
 │   └── package.json
+│
+├── 📁 screenshots/                 # App screenshots used in README
 │
 └── README.md
 ```
@@ -443,6 +480,8 @@ Scan the QR code with the **Expo Go** app on your phone, or press `a` for Androi
 
 ## 🔑 Environment Variables
 
+> ⚠️ Never commit your `.env` files or Firebase private key to GitHub. Make sure they are listed in `.gitignore`.
+
 | Variable | Service | Description |
 |---|---|---|
 | `MODEL_PATH` | Flask API | Path to the serialized .pkl model |
@@ -568,10 +607,6 @@ Repeat the same steps above for the `chatbot-api/` folder.
 
 ---
 
-
-
----
-
 ## 🤝 Contributing
 
 Contributions are welcome! To contribute:
@@ -605,6 +640,6 @@ This project is licensed under the MIT License.
 AI Engineer & Full-Stack Developer
 
 [![GitHub](https://img.shields.io/badge/GitHub-MuhammadAsadKhan--11-181717?style=flat-square&logo=github)](https://github.com/MuhammadAsadKhan-11)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0077B5?style=flat-square&logo=linkedin)]()
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0077B5?style=flat-square&logo=linkedin)](https://www.linkedin.com/in/your-profile)
 
 > *Built with ❤️ as part of the DecodeLabs AI Engineering Industrial Training Kit — Batch 2026*
